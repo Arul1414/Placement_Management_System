@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Management System | Abishek Institute of Technology</title>
+  <meta name="description" content="Official Training & Placement Cell Portal - Abishek Institute of Technology.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      padding: 24px 16px;
+      color: #1e293b;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0,0,0,0) 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(0,0,0,0) 70%);
+      bottom: -100px;
+      left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .portal-center-box {
+      width: 100%;
+      max-width: 660px;
+      width: 94%;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 42px 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .center-brand-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 0 auto 16px auto;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    .portal-features-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .demo-buttons-center {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .center-badge-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body data-page="home">
+
+  <!-- Centered Placement Portal Box -->
+  <div class="portal-center-box">
+    
+    <!-- Brand Icon -->
+    <div class="center-brand-icon">
+      A
+    </div>
+
+    <!-- College Title & Subtitle -->
+    <span class="badge badge-primary" style="margin-bottom: 8px;">
+      CAMPUS PLACEMENT PORTAL 2025-2026
+    </span>
+    <h1 style="font-size: 1.65rem; color: #0f172a; margin: 0 0 6px 0; font-weight: 800;">
+      Abishek Institute of Technology
+    </h1>
+    <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0 0 16px 0;">
+      Training & Placement Cell Management System
+    </p>
+
+    <!-- Center Highlights Badges -->
+    <div class="center-badge-group">
+      <span>&#10003; 85+ Top Recruiters</span>
+      <span>&#10003; 44.50 LPA Highest CTC</span>
+      <span>&#10003; 94.8% Placed</span>
+    </div>
+
+    <!-- Primary Action: Proceed to Login Page -->
+    <div style="margin: 20px 0 10px 0;">
+      <a href="login.html" class="btn btn-primary btn-block btn-lg" style="font-size: 1.05rem; padding: 13px 24px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);">
+        Proceed to Login Page &rarr;
+      </a>
+    </div>
+
+    <!-- Center-Aligned Login Features & Direct Portals -->
+    <div class="portal-features-center">
+      <div style="display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap;">
+        <a href="login.html" class="btn btn-secondary" style="flex: 1; min-width: 140px;">
+          &#127891; Student Login
+        </a>
+        <a href="login.html?tab=register" class="btn btn-secondary" style="flex: 1; min-width: 160px; border-color: var(--accent); color: var(--accent); font-weight: 600;">
+          &#128221; Create Account
+        </a>
+        <a href="login.html?tab=admin" class="btn btn-secondary" style="flex: 1; min-width: 140px;">
+          &#128188; TPO Admin Login
+        </a>
+      </div>
+
+      <!-- 1-Click Quick Demo Sign-in Features -->
+      <div class="demo-buttons-center">
+        <button type="button" class="btn btn-outline btn-sm" id="btnQuickStudentLanding" style="flex: 1; min-width: 180px;">
+          &#9889; 1-Click Demo (Student)
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnQuickAdminLanding" style="flex: 1; min-width: 180px;">
+          &#9889; 1-Click Demo (Admin)
+        </button>
+      </div>
+
+      <!-- Public Explore Links -->
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: 0.84rem;">
+        <a href="companies.html" class="filter-pill">&#127970; View Companies</a>
+        <a href="placements.html" class="filter-pill">&#128197; Placement Drives</a>
+        <a href="results.html" class="filter-pill">&#127942; Wall of Fame</a>
+        <a href="home.html" class="filter-pill">&#8505; College Overview</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border-color); font-size: 0.78rem; color: var(--text-muted);">
+      &copy; 2026 Abishek Institute of Technology &bull; Front-End Web Development Project
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+  <script>
+    // Quick Demo Login buttons on home center box
+    document.addEventListener("DOMContentLoaded", function() {
+      var btnStudent = document.getElementById("btnQuickStudentLanding");
+      if (btnStudent) {
+        btnStudent.onclick = function() {
+          setCurrentUser({
+            role: "student",
+            rollNo: "24CS101",
+            name: "Arjun Sharma",
+            email: "arjun.cs101@college.edu",
+            branch: "CSE",
+            cgpa: 8.84
+          });
+          showToast("Welcome Arjun Sharma! Opening Student Dashboard...", "success");
+          turboNavigate("student-dashboard.html");
+        };
+      }
+
+      var btnAdmin = document.getElementById("btnQuickAdminLanding");
+      if (btnAdmin) {
+        btnAdmin.onclick = function() {
+          setCurrentUser({
+            role: "admin",
+            name: "Dr. K. Sharma (TPO)",
+            email: "admin@college.edu"
+          });
+          showToast("Welcome TPO Admin! Opening Admin Dashboard...", "success");
+          turboNavigate("admin-dashboard.html");
+        };
+      }
+    });
+  </script>
+</body>
+</html>

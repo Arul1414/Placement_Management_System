@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration | Abishek Institute of Technology</title>
+  <meta name="description" content="Login or create a new student account for the Placement Management System at Abishek Institute of Technology.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-wrapper {
+      min-height: calc(100vh - 140px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      transition: max-width 0.2s ease;
+    }
+    .login-card.register-mode {
+      max-width: 720px;
+    }
+    .demo-credentials-box {
+      text-align: center;
+      background: var(--primary-light);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .form-group {
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body data-page="login">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="login.html" class="nav-link active">Portal Access</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="home.html" class="nav-link">College Info</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <a href="home.html" class="btn btn-secondary btn-sm">&#9432; College Overview</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Login & Registration Main Container (Center Aligned) -->
+  <main class="login-wrapper">
+    <div class="login-card" id="mainAuthCard">
+      
+      <!-- Already Logged-in Notice (Shown if user already has an active session) -->
+      <div id="alreadyLoggedInBanner" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; font-size: 0.88rem; color: #065f46; text-align: center;">
+        <div style="font-weight: 600; margin-bottom: 6px;" id="alreadyLoggedInText">Active Session Detected</div>
+        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 8px;">
+          <a href="student-dashboard.html" id="linkContinueDashboard" class="btn btn-success btn-sm">Continue to Dashboard &rarr;</a>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="logoutUser()">Switch User</button>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation Tabs: Login vs Register vs Admin -->
+      <div class="role-tabs" style="margin-left: auto; margin-right: auto; max-width: 500px;">
+        <button type="button" class="role-tab active" id="tabStudent">Student Login</button>
+        <button type="button" class="role-tab" id="tabRegister">Create Account</button>
+        <button type="button" class="role-tab" id="tabAdmin">TPO / Admin</button>
+      </div>
+
+      <!-- Header Title & Subtitle -->
+      <div style="text-align: center; margin-bottom: 18px;">
+        <h2 id="loginTitle" style="font-size: 1.45rem; margin-bottom: 6px; color: var(--secondary);">Student Portal Login</h2>
+        <p id="loginSubtitle" style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">
+          Sign in to access your placement dashboard, applications, and drives.
+        </p>
+      </div>
+
+      <!-- Demo Credentials Helper Callout (Shown for Login views) -->
+      <div class="demo-credentials-box" id="demoCredentialsBox">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 1: SIGN IN FORM (Student / Admin)                   -->
+      <!-- ======================================================== -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" id="usernameLabel" for="username">
+            Roll Number / Student Email <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="username" 
+            class="form-control" 
+            placeholder="e.g., 24CS101 or your registered email" 
+            required
+            autocomplete="username"
+          >
+          <div class="invalid-feedback">Please enter your registered roll number or email.</div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label class="form-label" for="password" style="margin-bottom: 0;">
+              Password <span class="required">*</span>
+            </label>
+            <a href="javascript:void(0)" onclick="showToast('Password reset instructions sent to your registered college email.', 'info')" style="font-size: 0.8rem;">
+              Forgot Password?
+            </a>
+          </div>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control" 
+            placeholder="Enter your password" 
+            required
+            autocomplete="current-password"
+          >
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 22px;">
+          <input type="checkbox" id="rememberMe" checked style="cursor: pointer;">
+          <label for="rememberMe" style="font-size: 0.86rem; color: var(--text-secondary); cursor: pointer; margin: 0;">
+            Remember session on this device
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLoginSubmit" style="padding: 12px; font-size: 1rem;">
+          Sign In to Dashboard &rarr;
+        </button>
+
+        <div style="margin-top: 18px; text-align: center; font-size: 0.88rem; color: var(--text-secondary);">
+          Don't have a placement account? 
+          <a href="javascript:void(0)" id="linkSwitchToRegister" style="font-weight: 600; text-decoration: underline;">
+            Create New Account &rarr;
+          </a>
+        </div>
+      </form>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: CREATE NEW STUDENT ACCOUNT FORM                  -->
+      <!-- ======================================================== -->
+      <form id="registerForm" style="display: none;" novalidate>
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; color: #166534; text-align: left;">
+          &#10003; <strong>New Student Registration:</strong> Enter your academic dossier to activate your placement profile and apply for upcoming campus drives.
+        </div>
+
+        <!-- Row 1: Full Name & Roll Number -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regFullName">
+              Full Name <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="regFullName" 
+              class="form-control" 
+              placeholder="e.g., Abishek Kumar" 
+              required
+            >
+            <div class="invalid-feedback">Please enter your legal full name.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regRollNo">
+              Roll Number / Student ID <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="regRollNo" 
+              class="form-control" 
+              placeholder="e.g., 24CS105" 
+              required
+              style="text-transform: uppercase;"
+            >
+            <div class="invalid-feedback">Please provide a valid unique Roll Number.</div>
+          </div>
+        </div>
+
+        <!-- Row 2: College Email & Phone -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regEmail">
+              College Email Address <span class="required">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="regEmail" 
+              class="form-control" 
+              placeholder="e.g., student@abishek.edu.in" 
+              required
+            >
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPhone">
+              Mobile Contact Number <span class="required">*</span>
+            </label>
+            <input 
+              type="tel" 
+              id="regPhone" 
+              class="form-control" 
+              placeholder="e.g., 9876543210" 
+              required
+            >
+            <div class="invalid-feedback">Enter a 10-digit mobile number.</div>
+          </div>
+        </div>
+
+        <!-- Row 3: Branch & Current CGPA -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regBranch">
+              Department / Branch <span class="required">*</span>
+            </label>
+            <select id="regBranch" class="form-control" required>
+              <option value="">-- Select Degree Branch --</option>
+              <option value="CSE">Computer Science & Engineering (CSE)</option>
+              <option value="IT">Information Technology (IT)</option>
+              <option value="ECE">Electronics & Communication (ECE)</option>
+              <option value="EEE">Electrical & Electronics (EEE)</option>
+              <option value="MECH">Mechanical Engineering (MECH)</option>
+              <option value="CIVIL">Civil Engineering (CIVIL)</option>
+            </select>
+            <div class="invalid-feedback">Please choose your branch.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regCgpa">
+              Current Cumulative CGPA <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="regCgpa" 
+              class="form-control" 
+              placeholder="e.g., 8.75" 
+              min="0" 
+              max="10" 
+              step="0.01" 
+              required
+            >
+            <div class="invalid-feedback">CGPA must be between 0.00 and 10.00.</div>
+          </div>
+        </div>
+
+        <!-- Row 4: 10th %, 12th % & Active Backlogs -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="regTenth">
+              10th % <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="regTenth" 
+              class="form-control" 
+              placeholder="e.g., 92.5" 
+              min="40" 
+              max="100" 
+              step="0.1" 
+              required
+            >
+            <div class="invalid-feedback">Valid 10th percentage.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regTwelfth">
+              12th / Diploma % <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="regTwelfth" 
+              class="form-control" 
+              placeholder="e.g., 90.0" 
+              min="40" 
+              max="100" 
+              step="0.1" 
+              required
+            >
+            <div class="invalid-feedback">Valid 12th percentage.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regBacklogs">
+              Backlogs
+            </label>
+            <input 
+              type="number" 
+              id="regBacklogs" 
+              class="form-control" 
+              value="0" 
+              min="0" 
+              max="10"
+            >
+          </div>
+        </div>
+
+        <!-- Row 5: Key Technical Skills -->
+        <div class="form-group">
+          <label class="form-label" for="regSkills">
+            Primary Skills & Technologies <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="regSkills" 
+            class="form-control" 
+            placeholder="e.g., Java, Python, React, SQL, Data Structures" 
+            required
+          >
+          <div class="invalid-feedback">Enter at least 2 technical skills.</div>
+        </div>
+
+        <!-- Row 6: Passwords -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regPassword">
+              Create Password <span class="required">*</span>
+            </label>
+            <input 
+              type="password" 
+              id="regPassword" 
+              class="form-control" 
+              placeholder="Minimum 6 characters" 
+              minlength="6" 
+              required
+              autocomplete="new-password"
+            >
+            <div class="invalid-feedback">Password must have at least 6 characters.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">
+              Confirm Password <span class="required">*</span>
+            </label>
+            <input 
+              type="password" 
+              id="regConfirmPassword" 
+              class="form-control" 
+              placeholder="Re-enter password" 
+              minlength="6" 
+              required
+              autocomplete="new-password"
+            >
+            <div class="invalid-feedback">Passwords do not match.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block btn-lg" id="btnRegisterSubmit" style="padding: 13px; font-size: 1rem; margin-top: 8px;">
+          &#10003; Register Account & Open Dashboard &rarr;
+        </button>
+
+        <div style="margin-top: 18px; text-align: center; font-size: 0.88rem; color: var(--text-secondary);">
+          Already have an account? 
+          <a href="javascript:void(0)" id="linkSwitchToLogin" style="font-weight: 600; text-decoration: underline;">
+            Sign In Here &rarr;
+          </a>
+        </div>
+      </form>
+
+      <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+        Placement Cell Helpdesk: <a href="mailto:placement@abishek.edu.in">placement@abishek.edu.in</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.84rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

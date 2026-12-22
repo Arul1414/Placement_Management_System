@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Placement Management System</title>
+  <meta name="description" content="Student placement dashboard - monitor applied drives, interview schedules, and profile eligibility.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="student-dashboard">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="student-dashboard.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Student Placement Dashboard</h1>
+          <p>Welcome back! Monitor your recruitment applications, schedule, and company eligibility.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary btn-sm" id="btnEditProfile">Edit Contact & Skills</button>
+          <a href="companies.html" class="btn btn-primary btn-sm">+ Apply to Drives</a>
+        </div>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="student-dashboard.html" class="module-tab-btn active">&#128202; Dashboard Overview</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Available Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="application.html" class="module-tab-btn">&#128221; Apply for Drive</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Placement Results</a>
+      </div>
+
+      <!-- Student Profile Card -->
+      <div class="card" style="margin-bottom: 24px; border-left: 5px solid var(--accent);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 1.8rem; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">
+              &#127891;
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <h2 id="studentName" style="margin: 0; font-size: 1.45rem;">Arjun Sharma</h2>
+                <span id="studentStatusBadge" class="badge badge-success">Placed at Microsoft</span>
+              </div>
+              <p style="margin: 2px 0 0 0; color: var(--text-secondary); font-size: 0.92rem;">
+                Roll No: <strong id="studentRoll">24CS101</strong> &bull; <span id="studentBranch">B.Tech - CSE</span> &bull; Current CGPA: <strong id="studentCgpa" style="color: var(--accent);">8.84 / 10</strong>
+              </p>
+            </div>
+          </div>
+          <div style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6;">
+            <div>Email: <strong id="studentEmail">arjun.cs101@college.edu</strong></div>
+            <div>Phone: <strong id="studentPhone">+91 98765 43210</strong></div>
+            <div>Backlogs: <strong style="color: var(--success);">0 (Clean Academic Record)</strong></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color); font-size: 0.88rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <strong style="color: var(--secondary);">Key Technical Skills:</strong>
+          <span id="studentSkills" style="color: var(--text-secondary);">Java, Python, Data Structures, Spring Boot, React</span>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Counters -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">&#128221;</div>
+          <div class="stat-info">
+            <h3 id="statUserApplied">3</h3>
+            <p>Drives Applied</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">&#9203;</div>
+          <div class="stat-info">
+            <h3 id="statUserShortlisted">1</h3>
+            <p>Shortlisted / Interview</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">&#127881;</div>
+          <div class="stat-info">
+            <h3 id="statUserOffers">1</h3>
+            <p>Offers Received</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">&#128197;</div>
+          <div class="stat-info">
+            <h3>Tier 1</h3>
+            <p>Eligibility Level</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Status Table Section -->
+      <div class="card" style="margin-bottom: 30px;">
+        <div class="card-header">
+          <h3 class="card-title">&#128203; My Placement Applications & Status</h3>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Real-time status synced with TPO</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Company & Role</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Remarks / Schedule</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentAppsTableBody">
+              <!-- Rendered dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recommended Eligible Drives Section -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">&#127919; Recommended Active Recruitment Drives</h3>
+          <a href="placements.html" class="btn btn-outline btn-sm">All Drives &rarr;</a>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          These active drives match your department and CGPA criteria. Apply before the deadline.
+        </p>
+
+        <div id="recommendedDrivesList">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Student Profile Details</h3>
+        <button class="modal-close-btn" id="closeEditProfileModal">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="editEmail">Registered College Email</label>
+            <input type="email" id="editEmail" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editPhone">Contact Mobile Number</label>
+            <input type="tel" id="editPhone" class="form-control" placeholder="10-digit number" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editSkills">Technical Competencies & Skills</label>
+            <textarea id="editSkills" class="form-control" rows="3" placeholder="e.g., Java, Python, SQL, C++, Web Development"></textarea>
+            <div class="form-help">Separate skills with commas. These are visible to recruiters in your application profile.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('editProfileModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.85rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

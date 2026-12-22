@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management | Placement Management System</title>
+  <meta name="description" content="Manage registered students, academic records, and recruitment statuses.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="students">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link">Admin Panel</a></li>
+          <li><a href="students.html" class="nav-link active">Student Records</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Student Directory & Placement Status</h1>
+          <p>View, filter, add, or audit academic records and recruitment statuses for all registered candidates.</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span class="badge badge-primary" id="studentTotalCountBadge">Loading Students...</span>
+          <button class="btn btn-primary btn-sm" id="btnAddStudent">+ Add New Student</button>
+        </div>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="admin-dashboard.html" class="module-tab-btn">&#128202; TPO Dashboard</a>
+        <a href="students.html" class="module-tab-btn active">&#128101; Student Directory</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Recruiting Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Wall of Fame</a>
+      </div>
+
+      <!-- Filters & Search Bar -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input 
+            type="text" 
+            id="studentSearchInput" 
+            class="search-input" 
+            placeholder="Search by student name, roll number, or email..."
+          >
+        </div>
+
+        <div class="filter-group">
+          <select id="filterStudentBranch" class="filter-select">
+            <option value="ALL">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+          </select>
+
+          <select id="filterStudentStatus" class="filter-select">
+            <option value="ALL">All Placement Statuses</option>
+            <option value="Placed">Placed</option>
+            <option value="In-Process">In-Process</option>
+            <option value="Eligible">Eligible / Unplaced</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Students Table -->
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name & Email</th>
+              <th>Branch</th>
+              <th>CGPA</th>
+              <th>Status</th>
+              <th>Company & Offer</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <!-- Rendered dynamically by script.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Add Student Modal -->
+  <div class="modal-overlay" id="addStudentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Student Record</h3>
+        <button class="modal-close-btn" id="closeAddStudentModal">&times;</button>
+      </div>
+      <form id="addStudentForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newRollNo">University Roll No <span class="required">*</span></label>
+              <input type="text" id="newRollNo" class="form-control" placeholder="e.g., 24CS105" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newName">Full Name <span class="required">*</span></label>
+              <input type="text" id="newName" class="form-control" placeholder="e.g., Siddharth Rao" required>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newBranch">Department <span class="required">*</span></label>
+              <select id="newBranch" class="form-control" required>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="CIVIL">CIVIL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newCgpa">CGPA <span class="required">*</span></label>
+              <input type="number" id="newCgpa" class="form-control" step="0.01" min="0" max="10" placeholder="e.g., 8.5" required>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="newEmail">Email Address</label>
+              <input type="email" id="newEmail" class="form-control" placeholder="student@college.edu">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPhone">Phone Number</label>
+              <input type="tel" id="newPhone" class="form-control" placeholder="10-digit number">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('addStudentModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.85rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

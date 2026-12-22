@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Companies | Placement Management System</title>
+  <meta name="description" content="Explore recruiting companies, package details, eligibility criteria, and open job profiles.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="companies">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="companies.html" class="nav-link active">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Placement Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Recruiting Companies Directory</h1>
+          <p>Browse visiting multinational corporations, job descriptions, packages, and eligibility criteria.</p>
+        </div>
+        <div>
+          <span class="badge badge-primary" id="companyCountBadge">Showing Companies</span>
+        </div>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="student-dashboard.html" class="module-tab-btn">&#128202; Dashboard</a>
+        <a href="companies.html" class="module-tab-btn active">&#127970; Available Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="application.html" class="module-tab-btn">&#128221; Apply for Drive</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Placement Results</a>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input 
+            type="text" 
+            id="companySearch" 
+            class="search-input" 
+            placeholder="Search by company name, role, or branch (e.g., Google, SDE, CSE)..."
+          >
+        </div>
+
+        <div class="filter-group">
+          <select id="filterIndustry" class="filter-select">
+            <option value="ALL">All Industries</option>
+            <option value="IT">IT & Software</option>
+            <option value="Core">Core Engineering</option>
+            <option value="Consulting">Consulting & Analytics</option>
+          </select>
+
+          <select id="filterPackage" class="filter-select">
+            <option value="ALL">All Packages (CTC)</option>
+            <option value="DREAM">Super Dream (&ge; 15 LPA)</option>
+            <option value="TIER1">Tier 1 (8 - 15 LPA)</option>
+            <option value="STANDARD">Standard (&lt; 8 LPA)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Companies Grid -->
+      <div class="grid-cards" id="companiesGrid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1). All rights reserved.</div>
+        <div>Front-End Web Development Project (HTML5, CSS3 & Vanilla JavaScript)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

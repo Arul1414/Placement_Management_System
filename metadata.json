@@ -1,0 +1,6 @@
+{
+  "name": "Placement Management System",
+  "description": "A comprehensive college placement management system web application built with HTML5, CSS3, and Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

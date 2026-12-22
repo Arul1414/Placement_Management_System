@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Results | Placement Management System</title>
+  <meta name="description" content="Official placement selections, wall of fame, packages, and recruiting achievements.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="results">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Placement Drives</a></li>
+          <li><a href="results.html" class="nav-link active">Results</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Placement Results & Wall of Fame</h1>
+          <p>Celebrating the remarkable accomplishments and career milestones of our placed students.</p>
+        </div>
+        <div>
+          <button class="btn btn-secondary btn-sm" id="btnPrintResults">&#128424; Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="student-dashboard.html" class="module-tab-btn">&#128202; Dashboard</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Available Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="application.html" class="module-tab-btn">&#128221; Apply for Drive</a>
+        <a href="results.html" class="module-tab-btn active">&#127942; Placement Results</a>
+      </div>
+
+      <!-- Highlights Banner Card -->
+      <div class="card" style="margin-bottom: 28px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom: 8px;">SEASON RECORD CTC</span>
+            <h2 id="highestOfferTitle" style="color: #fff; margin: 0 0 6px 0; font-size: 1.8rem;">
+              44.50 LPA (Google India)
+            </h2>
+            <p id="highestOfferStudent" style="color: #cbd5e1; margin: 0; font-size: 0.95rem;">
+              Sneha Reddy &bull; Computer Science & Engineering
+            </p>
+          </div>
+          <div style="display: flex; gap: 16px;">
+            <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 12px 18px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.2);">
+              <div style="font-size: 1.4rem; font-weight: bold; color: #38bdf8;">85+</div>
+              <div style="font-size: 0.75rem; color: #cbd5e1;">Total Drives</div>
+            </div>
+            <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 12px 18px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.2);">
+              <div style="font-size: 1.4rem; font-weight: bold; color: #4ade80;">94.8%</div>
+              <div style="font-size: 0.75rem; color: #cbd5e1;">Placement Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Search Bar -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input 
+            type="text" 
+            id="resultSearchInput" 
+            class="search-input" 
+            placeholder="Search by student name, roll number, or company..."
+          >
+        </div>
+
+        <div class="filter-group">
+          <select id="filterResultYear" class="filter-select">
+            <option value="ALL">All Academic Years</option>
+            <option value="2025-2026">Batch 2025 - 2026</option>
+            <option value="2024-2025">Batch 2024 - 2025</option>
+          </select>
+
+          <select id="filterResultDept" class="filter-select">
+            <option value="ALL">All Departments</option>
+            <option value="Computer">Computer Science</option>
+            <option value="Information">Information Tech</option>
+            <option value="Electronics">Electronics & Comm</option>
+            <option value="Mechanical">Mechanical</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Department</th>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Package (CTC)</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody">
+            <!-- Rendered dynamically by script.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.85rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Info & Placement Cell | Abishek Institute of Technology</title>
+  <meta name="description" content="Institutional overview, accreditation, placement statistics, corporate partnerships, and campus infrastructure at Abishek Institute of Technology.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training &amp; Placement Cell</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="home.html" class="nav-link active">College Info</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Placement Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link">TPO Cell</a></li>
+        </ul>
+      </nav>
+
+      <!-- User Auth State Buttons -->
+      <div class="nav-auth" id="navAuthDesktop">
+        <a href="login.html" class="btn btn-outline btn-sm">Student Login</a>
+        <a href="login.html?tab=register" class="btn btn-success btn-sm">Create Account</a>
+        <a href="login.html?tab=admin" class="btn btn-primary btn-sm">TPO Admin</a>
+      </div>
+
+      <!-- Mobile Menu Hamburger Button -->
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <!-- Dense Institutional Hero Banner -->
+  <section class="dense-hero">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div style="max-width: 840px;">
+          <!-- Accreditation Chips -->
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="badge" style="background: rgba(255,255,255,0.18); color: #ffffff; font-size: 0.76rem;">&#127963; AICTE APPROVED</span>
+            <span class="badge" style="background: rgba(16,185,129,0.25); color: #6ee7b7; font-size: 0.76rem;">&#11088; NAAC 'A++' GRADE (3.72/4.00)</span>
+            <span class="badge" style="background: rgba(56,189,248,0.25); color: #7dd3fc; font-size: 0.76rem;">&#127942; NIRF RANK #42</span>
+            <span class="badge" style="background: rgba(245,158,11,0.25); color: #fde68a; font-size: 0.76rem;">&#127760; AUTONOMOUS INSTITUTION</span>
+          </div>
+
+          <h1 style="font-size: 2.1rem; line-height: 1.15; margin: 0 0 6px 0; color: #ffffff; font-weight: 800;">
+            Abishek Institute of Technology
+          </h1>
+          <p style="font-size: 0.95rem; color: #cbd5e1; margin: 0; line-height: 1.45;">
+            Centre for Corporate Relations &amp; Career Development &bull; Nurturing Industry-Ready Engineering Leaders Since 2004.
+          </p>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <a href="login.html" class="btn btn-primary" style="box-shadow: 0 4px 12px rgba(37,99,235,0.4);">
+            &#127891; Student Sign In
+          </a>
+          <a href="login.html?tab=register" class="btn btn-success">
+            &#128221; Create Account
+          </a>
+          <a href="javascript:void(0)" onclick="showToast('Placement Brochure 2025-2026 download initiated (PDF).', 'info')" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.3);">
+            &#128196; Download Brochure
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container with High Information Density -->
+  <main class="main-content" style="padding-top: 18px;">
+    <div class="container">
+
+      <!-- High-Density Institutional Key Metrics Bar -->
+      <div class="dense-stats-bar">
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: var(--primary);">&#127942;</div>
+          <div>
+            <div class="stat-num" id="statPlacementRate">94.8%</div>
+            <div class="stat-label">Placement Record</div>
+          </div>
+        </div>
+
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: #16a34a;">&#128188;</div>
+          <div>
+            <div class="stat-num" style="color: #16a34a;">44.50 LPA</div>
+            <div class="stat-label">Highest Package</div>
+          </div>
+        </div>
+
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: #2563eb;">&#128185;</div>
+          <div>
+            <div class="stat-num">8.65 LPA</div>
+            <div class="stat-label">Average CTC</div>
+          </div>
+        </div>
+
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: #d97706;">&#127970;</div>
+          <div>
+            <div class="stat-num">85+</div>
+            <div class="stat-label">Recruiting Corporates</div>
+          </div>
+        </div>
+
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: #7c3aed;">&#127891;</div>
+          <div>
+            <div class="stat-num">6,500+</div>
+            <div class="stat-label">Student Community</div>
+          </div>
+        </div>
+
+        <div class="dense-stat-box">
+          <div style="font-size: 1.8rem; color: #0284c7;">&#128220;</div>
+          <div>
+            <div class="stat-num">84+</div>
+            <div class="stat-label">Pre-Placement Offers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Structured Grid: 68% Left / 32% Right -->
+      <div class="info-grid-layout">
+
+        <!-- ======================================================== -->
+        <!-- LEFT COLUMN: INSTITUTIONAL CONTENT & ROADMAPS            -->
+        <!-- ======================================================== -->
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+
+          <!-- Card 1: About the Institute & Vision -->
+          <div class="card" style="padding: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+              <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+                <span>&#127963;</span> About Abishek Institute of Technology (AIT)
+              </h3>
+              <span class="badge badge-primary">ESTD. 2004</span>
+            </div>
+            
+            <p style="font-size: 0.91rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
+              Abishek Institute of Technology is an autonomous institution recognized for pedagogical excellence, research output, and exceptional placement outcomes. Situated across a 65-acre smart technology campus, AIT integrates cutting-edge curricula co-designed with industry leaders in computing, electronics, data systems, and smart manufacturing.
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #f8fafc; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <div>
+                <strong style="color: var(--secondary); font-size: 0.88rem; display: block; margin-bottom: 4px;">
+                  &#127919; Institutional Vision
+                </strong>
+                <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.45;">
+                  To be a premier global center for engineering education, cultivating technically adept innovators who spearhead industrial and societal transformation.
+                </p>
+              </div>
+              <div>
+                <strong style="color: var(--secondary); font-size: 0.88rem; display: block; margin-bottom: 4px;">
+                  &#9874; Placement Mission
+                </strong>
+                <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.45;">
+                  Ensuring 100% placement facilitation with tier-1 MNCs, high-growth startups, and core technical enterprises through continuous corporate engagement.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: 5-Stage Placement & Career Roadmap -->
+          <div class="card" style="padding: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+              <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+                <span>&#128640;</span> Structured 5-Stage Career Readiness Program
+              </h3>
+              <span class="badge badge-success">4-YEAR BLUEPRINT</span>
+            </div>
+
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px;">
+              Every student undergoes rigorous profiling, mentoring, and technical skill enhancement starting from day one of enrollment:
+            </p>
+
+            <div class="roadmap-list">
+              <div class="roadmap-item">
+                <div class="roadmap-num">1</div>
+                <div>
+                  <strong style="color: var(--secondary); font-size: 0.92rem;">Diagnostic Skill Assessment &amp; Foundation (Years 1 &amp; 2)</strong>
+                  <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 2px 0 0 0;">
+                    Quantitative aptitude, verbal logic, foundational programming (C/C++, Python), and communication labs conducted by corporate trainers.
+                  </p>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-num">2</div>
+                <div>
+                  <strong style="color: var(--secondary); font-size: 0.92rem;">Advanced Technical Mastery &amp; Hackathons (Year 3)</strong>
+                  <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 2px 0 0 0;">
+                    Deep-dive Data Structures &amp; Algorithms (DSA), System Design, Full-Stack development, and national hackathons (Smart India Hackathon).
+                  </p>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-num">3</div>
+                <div>
+                  <strong style="color: var(--secondary); font-size: 0.92rem;">Resume Engineering &amp; ATS Optimization (Semester 6)</strong>
+                  <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 2px 0 0 0;">
+                    1-on-1 resume reviews, GitHub portfolio vetting, LinkedIn profiling, and industry mock interviews with alumni leaders.
+                  </p>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-num">4</div>
+                <div>
+                  <strong style="color: var(--secondary); font-size: 0.92rem;">Recruitment Season Drives &amp; Online Assessments (Semester 7)</strong>
+                  <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 2px 0 0 0;">
+                    On-campus and virtual hiring drives for Super Dream, Dream, and Core categories with real-time application tracking.
+                  </p>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-num">5</div>
+                <div>
+                  <strong style="color: var(--secondary); font-size: 0.92rem;">Offer Letter Rollout &amp; Internship Transition (Semester 8)</strong>
+                  <p style="font-size: 0.83rem; color: var(--text-secondary); margin: 2px 0 0 0;">
+                    Offer documentation, pre-onboarding technical training, and 6-month corporate capstone internships.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Department-Wise Placement Performance Table -->
+          <div class="card" style="padding: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+              <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+                <span>&#128202;</span> Department-Wise Placement Track Record (2025-2026)
+              </h3>
+              <span class="badge badge-warning">OFFICIAL DATA</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Department / Branch</th>
+                    <th>Intake</th>
+                    <th>Eligible</th>
+                    <th>Placed %</th>
+                    <th>Highest CTC</th>
+                    <th>Average CTC</th>
+                    <th>Top Recruiter</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Computer Science (CSE)</strong></td>
+                    <td>180</td>
+                    <td>172</td>
+                    <td><span class="badge badge-success">98.2%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">44.50 LPA</td>
+                    <td>11.20 LPA</td>
+                    <td>Google, Microsoft</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Information Tech (IT)</strong></td>
+                    <td>120</td>
+                    <td>115</td>
+                    <td><span class="badge badge-success">96.5%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">32.00 LPA</td>
+                    <td>9.80 LPA</td>
+                    <td>Amazon, Cisco</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Electronics (ECE)</strong></td>
+                    <td>120</td>
+                    <td>110</td>
+                    <td><span class="badge badge-success">93.6%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">26.00 LPA</td>
+                    <td>8.15 LPA</td>
+                    <td>Qualcomm, Intel</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Electrical &amp; Electronics (EEE)</strong></td>
+                    <td>60</td>
+                    <td>54</td>
+                    <td><span class="badge badge-primary">90.7%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">18.50 LPA</td>
+                    <td>7.40 LPA</td>
+                    <td>Schneider, L&amp;T</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mechanical Engg (MECH)</strong></td>
+                    <td>60</td>
+                    <td>52</td>
+                    <td><span class="badge badge-primary">88.5%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">14.00 LPA</td>
+                    <td>6.85 LPA</td>
+                    <td>Tata Motors, Bosch</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Civil Engineering (CIVIL)</strong></td>
+                    <td>60</td>
+                    <td>48</td>
+                    <td><span class="badge badge-primary">85.4%</span></td>
+                    <td style="font-weight: 700; color: var(--success);">10.50 LPA</td>
+                    <td>6.20 LPA</td>
+                    <td>L&amp;T ECC, Afcons</td>
+                  </tr>
+                  <tr style="background: #f1f5f9; font-weight: bold;">
+                    <td>INSTITUTE OVERALL</td>
+                    <td>600</td>
+                    <td>551</td>
+                    <td><span class="badge badge-success" style="font-size:0.88rem;">94.8%</span></td>
+                    <td style="color: var(--success);">44.50 LPA</td>
+                    <td>8.65 LPA</td>
+                    <td>85+ Recruiters</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card 4: Corporate Centers of Excellence & Labs -->
+          <div class="card" style="padding: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+              <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+                <span>&#128300;</span> Corporate Centers of Excellence (CoE) &amp; Tech Hubs
+              </h3>
+              <span class="badge badge-primary">INDUSTRY COLLABORATION</span>
+            </div>
+
+            <div class="coe-grid">
+              <div class="coe-card">
+                <strong>&#9729; Google Cloud Centre of Excellence</strong>
+                Certified training on Kubernetes, Cloud Architecture, BigQuery, and enterprise GCP deployments.
+              </div>
+              <div class="coe-card">
+                <strong>&#129302; Microsoft AI &amp; Cognitive Hub</strong>
+                Specialized training in Azure OpenAI, Machine Learning pipelines, and intelligent agent development.
+              </div>
+              <div class="coe-card">
+                <strong>&#128272; Cisco Networking &amp; Cyber Academy</strong>
+                Hands-on CCNA/CCNP network routing, enterprise security switches, and firewall defense suites.
+              </div>
+              <div class="coe-card">
+                <strong>&#9889; NVIDIA Deep Learning Studio</strong>
+                GPU clusters for computer vision, natural language processing, and accelerated computing.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Campus Placement Infrastructure -->
+          <div class="card" style="padding: 22px;">
+            <h3 style="margin: 0 0 10px 0; font-size: 1.2rem; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+              <span>&#127979;</span> World-Class Recruitment Infrastructure
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+              <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">&#127908; 3 Auditoriums</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">
+                  1,500 total capacity with 4K projection &amp; surround audio for Pre-Placement Talks (PPT).
+                </div>
+              </div>
+
+              <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">&#128187; 8 Testing Labs</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">
+                  1,400 concurrent high-speed nodes with gigabit fiber LAN for online coding assessments.
+                </div>
+              </div>
+
+              <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">&#128483; 24 Interview Cabins</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">
+                  Soundproof, air-conditioned rooms dedicated for technical rounds &amp; GD evaluations.
+                </div>
+              </div>
+
+              <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">&#127960; Corporate Guest House</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">
+                  Executive suites with catering and high-speed Wi-Fi for visiting recruiter panels.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- RIGHT COLUMN: CONTACT, CTC DISTRIBUTION & FAQ            -->
+        <!-- ======================================================== -->
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+
+          <!-- Card 1: Placement Cell Leadership & Contact -->
+          <div class="card" style="padding: 20px; border-top: 4px solid var(--primary);">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700;">
+                KS
+              </div>
+              <div>
+                <h4 style="margin: 0; font-size: 1rem; color: var(--secondary);">Dr. K. Sharma</h4>
+                <p style="margin: 0; font-size: 0.78rem; color: var(--text-secondary);">Director - Training &amp; Corporate Relations</p>
+              </div>
+            </div>
+
+            <div style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 10px;">
+              <div style="margin-bottom: 4px;">
+                <strong>Office:</strong> Corporate Tower, Level 3, AIT Campus
+              </div>
+              <div style="margin-bottom: 4px;">
+                <strong>Placement Desk:</strong> <a href="mailto:placement@abishek.edu.in" style="color: var(--primary); font-weight: 600;">placement@abishek.edu.in</a>
+              </div>
+              <div style="margin-bottom: 12px;">
+                <strong>Helpline:</strong> +91 422 265 8900 / +91 98401 23456
+              </div>
+
+              <div style="display: flex; gap: 8px; flex-direction: column;">
+                <a href="mailto:placement@abishek.edu.in?subject=Corporate%20Recruitment%20Inquiry%20-%20Abishek%20Institute%20of%20Technology" class="btn btn-primary btn-block btn-sm">
+                  &#9993; Email Placement Office
+                </a>
+                <a href="login.html" class="btn btn-outline btn-block btn-sm">
+                  &#127891; Student Portal Login
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: CTC Package Distribution (Tiers) -->
+          <div class="card" style="padding: 20px;">
+            <h4 style="margin: 0 0 12px 0; font-size: 1rem; color: var(--secondary); display: flex; align-items: center; gap: 6px;">
+              <span>&#128176;</span> CTC Tier Distribution (2025-26)
+            </h4>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px;">
+                  <span><strong>Super Dream</strong> (&gt; 20 LPA)</span>
+                  <span style="font-weight: 700; color: #16a34a;">38 Offers (7.4%)</span>
+                </div>
+                <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                  <div style="width: 7.4%; height: 100%; background: #16a34a;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px;">
+                  <span><strong>Dream Offers</strong> (10 - 20 LPA)</span>
+                  <span style="font-weight: 700; color: #2563eb;">142 Offers (27.8%)</span>
+                </div>
+                <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                  <div style="width: 27.8%; height: 100%; background: #2563eb;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px;">
+                  <span><strong>Prime Offers</strong> (6 - 10 LPA)</span>
+                  <span style="font-weight: 700; color: #7c3aed;">224 Offers (43.8%)</span>
+                </div>
+                <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                  <div style="width: 43.8%; height: 100%; background: #7c3aed;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px;">
+                  <span><strong>Core / Standard</strong> (3.5 - 6 LPA)</span>
+                  <span style="font-weight: 700; color: #64748b;">108 Offers (21.0%)</span>
+                </div>
+                <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                  <div style="width: 21.0%; height: 100%; background: #64748b;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Top Recruiting Corporates Badges -->
+          <div class="card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h4 style="margin: 0; font-size: 1rem; color: var(--secondary);">Top Recruiters</h4>
+              <a href="companies.html" style="font-size: 0.78rem; font-weight: 600;">View All (85+) &rarr;</a>
+            </div>
+
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <span class="filter-pill" style="font-size: 0.78rem;">Google India</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Microsoft</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Amazon AWS</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Cisco Systems</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Deloitte USI</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">TCS Digital</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Qualcomm</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Zoho Corp</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Cognizant</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Infosys SE</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">Accenture</span>
+              <span class="filter-pill" style="font-size: 0.78rem;">L&amp;T Tech</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Placement Policy & FAQs -->
+          <div class="card" style="padding: 20px;">
+            <h4 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--secondary);">
+              &#10067; Placement FAQs &amp; Policies
+            </h4>
+
+            <div class="faq-card">
+              <h4>What is the 'One Student One Dream' policy?</h4>
+              <p>A placed student in a Core/Standard tier is eligible to upgrade to a Super Dream company offering 2x their previous CTC.</p>
+            </div>
+
+            <div class="faq-card">
+              <h4>When does campus recruitment initiate?</h4>
+              <p>Corporate hiring slots open in July for pre-final year internships and final year full-time recruitment.</p>
+            </div>
+
+            <div class="faq-card">
+              <h4>Are internships credit-recognized?</h4>
+              <p>Yes, 6-month corporate capstone internships during the 8th semester are fully mapped to academic credits.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1). All rights reserved.</div>
+        <div>Anna University Affiliated &bull; NAAC 'A++' Accredited &bull; NIRF Top 50 Ranked</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Placement | Placement Management System</title>
+  <meta name="description" content="Online placement application form for registered students.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="application">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Placement Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container" style="max-width: 900px;">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Placement Application Form</h1>
+          <p>Submit your academic dossier and resume for campus recruitment shortlisting.</p>
+        </div>
+        <a href="student-dashboard.html" class="btn btn-secondary btn-sm">&larr; Return to Dashboard</a>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="student-dashboard.html" class="module-tab-btn">&#128202; Dashboard</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Available Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="application.html" class="module-tab-btn active">&#128221; Apply for Drive</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Placement Results</a>
+      </div>
+
+      <!-- Application Form Card -->
+      <div class="form-card">
+        <form id="placementApplicationForm" novalidate>
+
+          <!-- Step 1: Company Selection -->
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">
+              1. Target Recruitment Drive
+            </h3>
+            
+            <div class="form-group">
+              <label class="form-label" for="appCompanySelect">
+                Select Company & Job Profile <span class="required">*</span>
+              </label>
+              <select id="appCompanySelect" class="form-control" required>
+                <!-- Populated dynamically by script.js -->
+              </select>
+              <div class="invalid-feedback">Please select a recruiting company drive.</div>
+            </div>
+
+            <!-- Dynamic Selected Company Highlight Card -->
+            <div id="selectedCompanySummary" style="display: none; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px; margin-top: 10px;"></div>
+          </div>
+
+          <!-- Step 2: Student Academic Information -->
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">
+              2. Student Academic Details
+            </h3>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="appFullName">
+                  Full Name (As per College Records) <span class="required">*</span>
+                </label>
+                <input type="text" id="appFullName" class="form-control" placeholder="e.g., Arjun Sharma" required>
+                <div class="invalid-feedback">Please provide your complete name.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="appRollNo">
+                  University Roll Number <span class="required">*</span>
+                </label>
+                <input type="text" id="appRollNo" class="form-control" placeholder="e.g., 24CS101" required>
+                <div class="invalid-feedback">Valid college roll number is mandatory.</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="appEmail">
+                  Registered Email Address <span class="required">*</span>
+                </label>
+                <input type="email" id="appEmail" class="form-control" placeholder="e.g., arjun.cs101@college.edu" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="appPhone">
+                  Primary Mobile Number <span class="required">*</span>
+                </label>
+                <input type="tel" id="appPhone" class="form-control" placeholder="10-digit number" required>
+                <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="appBranch">
+                  Degree & Branch <span class="required">*</span>
+                </label>
+                <select id="appBranch" class="form-control" required>
+                  <option value="">-- Choose Branch --</option>
+                  <option value="CSE">B.Tech - Computer Science & Engineering (CSE)</option>
+                  <option value="IT">B.Tech - Information Technology (IT)</option>
+                  <option value="ECE">B.Tech - Electronics & Communication (ECE)</option>
+                  <option value="EEE">B.Tech - Electrical & Electronics (EEE)</option>
+                  <option value="MECH">B.Tech - Mechanical Engineering (MECH)</option>
+                  <option value="CIVIL">B.Tech - Civil Engineering (CIVIL)</option>
+                </select>
+                <div class="invalid-feedback">Please choose your department.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="appCgpa">
+                  Cumulative GPA (CGPA) <span class="required">*</span>
+                </label>
+                <input type="number" id="appCgpa" class="form-control" step="0.01" min="0" max="10" placeholder="e.g., 8.84" required>
+                <div class="invalid-feedback">Valid CGPA between 0 and 10 is required.</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="appTenth">
+                  10th / SSC Percentage (%) <span class="required">*</span>
+                </label>
+                <input type="number" id="appTenth" class="form-control" step="0.1" min="40" max="100" placeholder="e.g., 94.2" required>
+                <div class="invalid-feedback">Enter valid 10th percentage.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="appTwelfth">
+                  12th / Diploma Percentage (%) <span class="required">*</span>
+                </label>
+                <input type="number" id="appTwelfth" class="form-control" step="0.1" min="40" max="100" placeholder="e.g., 92.5" required>
+                <div class="invalid-feedback">Enter valid 12th percentage.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Technical Skills & Profiles -->
+          <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">
+              3. Technical Profile & Portfolio
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label" for="appSkills">
+                Key Technical Skills & Frameworks
+              </label>
+              <textarea id="appSkills" class="form-control" rows="2" placeholder="e.g., Java, Python, C++, Data Structures, Spring Boot, React, SQL, Git"></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="appGithub">GitHub / Project Portfolio URL</label>
+                <input type="url" id="appGithub" class="form-control" placeholder="https://github.com/username">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="appLinkedin">LinkedIn Profile URL</label>
+                <input type="url" id="appLinkedin" class="form-control" placeholder="https://linkedin.com/in/username">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Resume & Undertaking -->
+          <div style="margin-bottom: 24px;">
+            <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">
+              4. Resume File & Declaration
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label" for="appResume">
+                Upload Latest Resume (PDF format, max 5MB)
+              </label>
+              <input type="file" id="appResume" class="form-control" accept=".pdf,.doc,.docx">
+              <div class="form-help">Ensure your contact details, projects, and CGPA match your official records.</div>
+            </div>
+
+            <div class="form-group" style="display: flex; align-items: flex-start; gap: 10px; margin-top: 18px;">
+              <input type="checkbox" id="appAgreement" style="margin-top: 4px; cursor: pointer;" required>
+              <label for="appAgreement" style="font-size: 0.86rem; color: var(--text-secondary); cursor: pointer;">
+                I hereby declare that all academic marks, percentages, and technical qualifications provided are accurate to the best of my knowledge. I understand that any discrepancy may lead to immediate disqualification as per College Placement Policy.
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div style="display: flex; gap: 14px; justify-content: flex-end; align-items: center;">
+            <a href="student-dashboard.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitApplication">
+              Submit Application &rarr;
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.85rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Drives | Placement Management System</title>
+  <meta name="description" content="View on-campus recruitment drive schedules, eligibility requirements, and test dates.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="placements">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link active">Placement Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="student-dashboard.html" class="nav-link">Student Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>Campus Placement Drives</h1>
+          <p>Complete timeline of pre-placement talks, coding rounds, and interview schedules.</p>
+        </div>
+        <a href="application.html" class="btn btn-primary btn-sm">+ Apply for Drive</a>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="student-dashboard.html" class="module-tab-btn">&#128202; Dashboard</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Available Companies</a>
+        <a href="placements.html" class="module-tab-btn active">&#128197; Placement Drives</a>
+        <a href="application.html" class="module-tab-btn">&#128221; Apply for Drive</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Placement Results</a>
+      </div>
+
+      <!-- Interactive Student Eligibility Checker Widget -->
+      <div class="card" style="margin-bottom: 26px; background: linear-gradient(to right, #eff6ff, #f8fafc); border-color: var(--accent-soft);">
+        <div class="card-header" style="border-bottom-color: var(--accent-soft);">
+          <h3 class="card-title" style="color: var(--primary);">
+            &#9878; Quick Eligibility Checker
+          </h3>
+          <span style="font-size: 0.82rem; color: var(--text-secondary);">Verify if you meet cut-off criteria</span>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end;">
+          <div style="flex: 1; min-width: 160px;">
+            <label class="form-label" for="checkCgpa">Your Current CGPA</label>
+            <input type="number" id="checkCgpa" class="form-control" placeholder="e.g., 8.2" step="0.01" min="0" max="10" value="8.0">
+          </div>
+
+          <div style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="checkBranch">Your Department</label>
+            <select id="checkBranch" class="form-control">
+              <option value="CSE">Computer Science & Engg (CSE)</option>
+              <option value="IT">Information Technology (IT)</option>
+              <option value="ECE">Electronics & Communication (ECE)</option>
+              <option value="EEE">Electrical & Electronics (EEE)</option>
+              <option value="MECH">Mechanical Engineering (MECH)</option>
+              <option value="CIVIL">Civil Engineering (CIVIL)</option>
+            </select>
+          </div>
+
+          <div style="flex-shrink: 0;">
+            <button type="button" class="btn btn-primary" id="btnCheckEligibility">
+              Check My Eligibility &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Results Container -->
+        <div id="eligibilityResultBox" style="margin-top: 14px; display: none;"></div>
+      </div>
+
+      <!-- Filters & Search Bar -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input 
+            type="text" 
+            id="driveSearchInput" 
+            class="search-input" 
+            placeholder="Search drives by company or role..."
+          >
+        </div>
+
+        <div class="filter-group">
+          <select id="filterDriveStatus" class="filter-select">
+            <option value="ALL">All Drive Statuses</option>
+            <option value="Active">Active / Open</option>
+            <option value="Upcoming">Upcoming</option>
+          </select>
+
+          <select id="filterDriveBranch" class="filter-select">
+            <option value="ALL">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Drives Timeline / List Container -->
+      <div id="drivesListContainer">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1). All rights reserved.</div>
+        <div>Front-End Web Development Project (HTML5, CSS3 & Vanilla JavaScript)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

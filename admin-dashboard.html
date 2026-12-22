@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Placement Management System</title>
+  <meta name="description" content="TPO officer administration panel - recruitment analytics, drive management, and student application approvals.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-dashboard">
+
+  <!-- Header & Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h2>ABISHEK PLACEMENTS</h2>
+          <p>Training & Placement Cell</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinksContainer">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link active">Admin Panel</a></li>
+          <li><a href="students.html" class="nav-link">Student Records</a></li>
+          <li><a href="companies.html" class="nav-link">Companies</a></li>
+          <li><a href="placements.html" class="nav-link">Drives</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-auth" id="navAuthDesktop">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle navigation menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Top Header -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1>TPO Administrator Dashboard</h1>
+          <p>Centralized monitoring for campus placement operations, company visits, and candidate pipelines.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">&#128424; Print Report</button>
+          <button class="btn btn-primary btn-sm" id="btnScheduleDrive">+ Schedule New Drive</button>
+        </div>
+      </div>
+
+      <!-- Fast Module Switcher Tabs -->
+      <div class="module-tabs-bar">
+        <a href="admin-dashboard.html" class="module-tab-btn active">&#128202; TPO Dashboard</a>
+        <a href="students.html" class="module-tab-btn">&#128101; Student Directory</a>
+        <a href="companies.html" class="module-tab-btn">&#127970; Recruiting Companies</a>
+        <a href="placements.html" class="module-tab-btn">&#128197; Placement Drives</a>
+        <a href="results.html" class="module-tab-btn">&#127942; Wall of Fame</a>
+      </div>
+
+      <!-- Admin Overview Metric Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">&#127891;</div>
+          <div class="stat-info">
+            <h3 id="statAdminTotalStudents">8</h3>
+            <p>Total Registered Students</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">&#9989;</div>
+          <div class="stat-info">
+            <h3 id="statAdminPlaced">5 (63%)</h3>
+            <p>Total Placed Offers</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">&#127970;</div>
+          <div class="stat-info">
+            <h3 id="statAdminCompanies">8</h3>
+            <p>Partner Recruiters</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">&#9874;</div>
+          <div class="stat-info">
+            <h3 id="statAdminActiveDrives">2</h3>
+            <p>Ongoing Drives Today</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placement Analytics & Department Breakdown Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-bottom: 30px;">
+        
+        <!-- Department-Wise Placement Rate -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">&#128202; Branch-Wise Placement Rate</h3>
+            <span class="badge badge-primary">2025 - 2026</span>
+          </div>
+
+          <div class="dept-progress-item">
+            <div class="dept-progress-header">
+              <span>Computer Science & Engineering (CSE)</span>
+              <strong style="color: var(--accent);">94.5%</strong>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 94.5%; background-color: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="dept-progress-item">
+            <div class="dept-progress-header">
+              <span>Information Technology (IT)</span>
+              <strong style="color: var(--success);">89.8%</strong>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 89.8%; background-color: var(--success);"></div>
+            </div>
+          </div>
+
+          <div class="dept-progress-item">
+            <div class="dept-progress-header">
+              <span>Electronics & Communication (ECE)</span>
+              <strong style="color: var(--purple);">84.2%</strong>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 84.2%; background-color: var(--purple);"></div>
+            </div>
+          </div>
+
+          <div class="dept-progress-item">
+            <div class="dept-progress-header">
+              <span>Mechanical Engineering (MECH)</span>
+              <strong style="color: var(--warning);">76.0%</strong>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 76%; background-color: var(--warning);"></div>
+            </div>
+          </div>
+
+          <div class="dept-progress-item" style="margin-bottom: 0;">
+            <div class="dept-progress-header">
+              <span>Civil Engineering (CIVIL)</span>
+              <strong style="color: #64748b;">68.5%</strong>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 68.5%; background-color: #64748b;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package Tier Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">&#128176; CTC Distribution Insights</h3>
+            <span class="badge badge-success">Target Achieved</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-main); border-radius: 6px;">
+              <div>
+                <strong>Super Dream (&ge; 15 LPA)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Google, Microsoft, Amazon</div>
+              </div>
+              <span class="badge badge-purple" style="font-size: 0.9rem;">24 Offers</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-main); border-radius: 6px;">
+              <div>
+                <strong>Dream Tier (8 - 15 LPA)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Deloitte, Cisco, TCS Digital</div>
+              </div>
+              <span class="badge badge-primary" style="font-size: 0.9rem;">68 Offers</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-main); border-radius: 6px;">
+              <div>
+                <strong>Standard Core (&lt; 8 LPA)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">L&T, Infosys, Wipro</div>
+              </div>
+              <span class="badge badge-secondary" style="font-size: 0.9rem;">112 Offers</span>
+            </div>
+
+            <div style="padding: 10px; border-left: 3px solid var(--accent); background: var(--primary-light); font-size: 0.84rem; color: var(--primary); border-radius: 4px;">
+              &#128161; <strong>Coordinator Notice:</strong> Minimum attendance of 85% in campus pre-placement sessions is compulsory for Dream company eligibility.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Applications Management Queue -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">&#128221; Candidate Applications Pipeline</h3>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Update candidate stage directly via dropdown</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Candidate</th>
+                <th>Company & Role</th>
+                <th>Submitted</th>
+                <th>Recruitment Stage</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminAppsTableBody">
+              <!-- Rendered dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Schedule Drive Modal -->
+  <div class="modal-overlay" id="scheduleDriveModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Schedule New Recruitment Drive</h3>
+        <button class="modal-close-btn" id="closeScheduleModal">&times;</button>
+      </div>
+      <form id="scheduleDriveForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="schedCompanyName">Recruiting Company Name <span class="required">*</span></label>
+            <input type="text" id="schedCompanyName" class="form-control" placeholder="e.g., Oracle Systems" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="schedRole">Designation / Role <span class="required">*</span></label>
+            <input type="text" id="schedRole" class="form-control" placeholder="e.g., Software Development Engineer" required>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="schedPackage">CTC / Package Offered <span class="required">*</span></label>
+              <input type="text" id="schedPackage" class="form-control" placeholder="e.g., 18.00 LPA" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="schedMinCgpa">Cut-off CGPA <span class="required">*</span></label>
+              <input type="number" id="schedMinCgpa" class="form-control" step="0.1" min="0" max="10" placeholder="e.g., 7.5" required>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="schedTestDate">Assessment / PPT Date <span class="required">*</span></label>
+              <input type="date" id="schedTestDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="schedDeadline">Application Deadline <span class="required">*</span></label>
+              <input type="date" id="schedDeadline" class="form-control" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('scheduleDriveModal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Placement Drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; font-size: 0.85rem;">
+      <p style="margin: 0; color: #94a3b8;">
+        &copy; 2026 Abishek Institute of Technology - Placement Management System (Phase 1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
